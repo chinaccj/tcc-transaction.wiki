@@ -21,16 +21,14 @@ Update set account = account -x .  这里有问题风险：先充值成功，后
 # 项目模块介绍
 tcc-demo 通过一个简单的模拟淘宝下单使用tcc例子。<br/>
 tcc-demo<br/>
-  &nbsp;&nbsp;demo-itemcenter 商品中心。  <br/>
-  &nbsp;&nbsp;商品中心dubbo 服务启动：demo-itemcenter/demo-itemcenter.deploy  com.touna.tcc.demo.itemcenter.deploy.Bootstrap<br/>
-  &nbsp;&nbsp;demo-pay 支付中心。  <br/>
-  &nbsp;&nbsp;支付中心dubbo服务启动:demo-pay/demo-pay.deploy  com.touna.tcc.demo.pay.deploy.Bootstrap<br/>
+  &nbsp;&nbsp;demo-itemcenter 商品中心。  商品中心dubbo 服务启动：demo-itemcenter/demo-itemcenter.deploy com.touna.tcc.demo.itemcenter.deploy.Bootstrap<br/>
+  &nbsp;&nbsp;demo-pay 支付中心。支付中心dubbo服务启动:demo-pay/demo-pay.deploy  com.touna.tcc.demo.pay.deploy.Bootstrap<br/>
   &nbsp;&nbsp;demo-trading 交易中心。  <br/>
   测试用例：<br/>
   com.touna.tcc.demo.trading.service.OrderServiceTest (模拟下单，商品库存减1，账号余额减1)<br/>
   com.touna.tcc.demo.trading.service.PerformanceTest (100线程并发测试，验证框架多线程线程安全处理)<br/>
   com.touna.tcc.demo.trading.service.ToleranceTest (容错测试，模拟5组常见异常)<br/>
-  运行测试用例之前，需要初始化数据库（tcc-demo/db/tcc.sql tcc框架自带表，tcc-demo/db/demo.sql tcc运行demo程序需要的表），启动demo-pay服务，demo-itemcenter服务。<br/>
+  运行测试用例之前，需要初始化数据库，启动demo-pay服务，demo-itemcenter服务。（tcc-demo/db/tcc.sql tcc框架自带表，tcc-demo/db/demo.sql tcc运行demo程序需要的表）
 
 
 
