@@ -2,6 +2,8 @@
 本框架是为了解决金融/电商系统的分布式最终一致性而设计。比传统的XA的两阶段提交，和1pc（1阶段最大努力型）有明显的优势，但是使用起来有一定的门槛，并不是所有的公司都适用。关于xa 两阶段，1pc，tcc的介绍文章  [分布式事务典型处理方式](http://kaimingwan.com/post/fen-bu-shi/fen-bu-shi-shi-wu-de-dian-xing-chu-li-fang-shi-2pc-tcc-yi-bu-que-bao-he-zui-da-nu-li-xing)
 
 通过一个账号充值例子，对比1pc和tcc的区别
+***
+
 **一阶段最大努力型：**
 虽然一阶段有提交，也有回滚。跟tcc 还是有本质的区别。
 以账户系统为例,给张三充值： 一阶段最大努力型：update set account = acount +x, 回滚操作
