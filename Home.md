@@ -19,8 +19,8 @@ Update set account = account -x .  这里有问题风险：先充值成功，后
 2. commit/rollback方法参数非常简单，简单到只需要一个xid参数。考虑到框架未来的扩展性，增加了TccContext作为commit/rollback的第二个参数. 提升序列化的性能。
 
 # 项目模块介绍
-tcc-demo 通过一个简单的模拟淘宝下单使用tcc例子。
-tcc-demo
+tcc-demo 通过一个简单的模拟淘宝下单使用tcc例子。<br/>
+tcc-demo<br/>
   demo-itemcenter 商品中心。  
    商品中心dubbo 服务启动：demo-itemcenter/demo-itemcenter.deploy  com.touna.tcc.demo.itemcenter.deploy.Bootstrap
   demo-pay 交易中心。  
