@@ -24,12 +24,15 @@ Update set account = account -x .  这里有问题风险：先充值成功，后
     **demo-itemcenter** 商品中心。服务启动：demo-itemcenter/demo-itemcenter.deploy com.touna.tcc.demo.itemcenter.deploy.Bootstrap  
     **demo-pay** 支付中心。服务启动:demo-pay/demo-pay.deploy  com.touna.tcc.demo.pay.deploy.Bootstrap 
     **demo-trading** 交易中心.  
+    **db/tcc.sql** tcc框架初始化sql。
+    **db/demo.sql** tcc框架demo初始化sql。
+
   
     测试用例：src/test/com/touna/tcc/demo/trading/service  
     OrderServiceTest (模拟下单，商品库存减1，账号余额减1)  
     PerformanceTest (100线程并发测试，验证框架多线程线程安全处理)  
     ToleranceTest (容错测试，模拟5组常见异常)  
-    运行测试用例之前，需要初始化数据库，启动demo-pay服务，demo-itemcenter服务。（tcc-demo/db/tcc.sql tcc框架自带表，tcc-demo/db/demo.sql tcc运行demo程序需要的表）
+    运行测试用例之前，1 需要初始化数据库（tcc-demo/db/tcc.sql tcc框架自带表，tcc-demo/db/demo.sql tcc运行demo程序需要的表），2 启动demo-pay服务，demo-itemcenter服务。
 
 ### tcc-core 
 > tcc框架核心包
