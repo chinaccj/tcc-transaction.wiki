@@ -105,20 +105,17 @@ commit/rollback 方法必须是2个参数，第一个参数是xid，第二个参
 ＃测试tcc框架
 tcc-demo里面有各种测试用例。方便了解tcc框架执行结果。测试用例的时候，可以通过tcc_tx，tcc_tx_child 查看事务的状态。  
 tcc事务状态  
-public enum  XaState {
+    public enum  XaState {
     BEGIN(0,"BEGIN"),
     /**
      * confirm success /rollback success = FINISH
      */
     FINISH(1,"FINISH"),
-
     /**
      *
      */
     TRY_SUCCESS(2,"TRY_SUCCESS"),
-   
     TRY_FAIL(3,"TRY_FAIL"),
-
     /**
      * need redo by job
      */
@@ -127,4 +124,4 @@ public enum  XaState {
      * need redo by job
      */
     ROLLBACK_FAIL(5,"ROLLBACK_FAIL");
-}
+}  
