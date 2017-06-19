@@ -43,7 +43,7 @@ log包 事务序列化
 > tcc dubbo 框架适配器。  
 DubboTransactionManager dubbo 事务管理器（extends AbstractTransactionManager)  
 TccTransactionFilter dubbo consumer 过滤器  
-### tcc-admin 
+### tcc-admin (v1.0为上线)
 > tcc 事务补偿程序。 
 # tcc 框架用法  
 1. sql初始化(tcc-demo/db/tcc.sql)  
