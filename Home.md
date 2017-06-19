@@ -39,3 +39,7 @@ Update set account = account -x .  这里有问题风险：先充值成功，后
 TccTransactionInterceptor tcc分布式事务拦截器  
 AbstractTransactionManager 事务管理器抽象类。  
 log包 事务序列化  
+### tcc-dubbo 
+> tcc dubbo 框架适配器。  
+DubboTransactionManager dubbo 事务管理器（extends AbstractTransactionManager)  
+TccTransactionFilter dubbo consumer 过滤器  
