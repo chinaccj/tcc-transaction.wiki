@@ -48,8 +48,8 @@ TccTransactionFilter dubbo consumer 过滤器
 # tcc 框架用法  
 1. sql初始化(tcc-demo/db/tcc.sql)  
 2. 项目maven pom需要依赖tcc的jar（可以将github源码下载，部署到私服）  
-    <dependency>
-      <groupId>com.touna</groupId>
+>   <dependency>
+     <groupId>com.touna</groupId>
       <artifactId>tcc-dubbo</artifactId>
       <version>1.0-SNAPSHOT</version>
     </dependency> 
