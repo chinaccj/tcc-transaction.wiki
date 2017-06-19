@@ -43,3 +43,5 @@ log包 事务序列化
 > tcc dubbo 框架适配器。  
 DubboTransactionManager dubbo 事务管理器（extends AbstractTransactionManager)  
 TccTransactionFilter dubbo consumer 过滤器  
+### tcc-admin 
+> tcc 事务补偿程序。   
