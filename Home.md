@@ -97,8 +97,8 @@ commit/rollback 方法必须是2个参数，第一个参数是xid，第二个参
     }
 使用规范：1.xid（分布式事务id）由用户生成，传递给方法体。2.需要在方法体上加上  @TccTransactional(xidIndex = 0) ，其中xidIndex = 0表示，xid为方法体的第n个参数。   
 单元测试 
->   @Test
->      public void testPlaceOrder(){
->          String xid = XidGenerator.getNewXid("OD");
->          orderService.placeOrder(xid, "1", "1", 1.00);
->      }
+>   @Test  
+>      public void testPlaceOrder(){  
+>          String xid = XidGenerator.getNewXid("OD");  
+>          orderService.placeOrder(xid, "1", "1", 1.00);  
+>      }  
