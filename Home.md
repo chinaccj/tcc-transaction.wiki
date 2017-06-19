@@ -80,7 +80,7 @@ spring 需要定义tcc的bean
     >  void payRollback(String xid,TccContext tccContext);  
  
 使用规范：try方法，第一个参数需要xid，如果需要将try的参数传递到TccContext，通过@Attachment实现（扩展功能）。  
-commit/rollback 方法必须是2个参数，第一个参数是xid，第二个参数是TccContext tccContext
+commit/rollback 方法必须是2个参数，第一个参数是xid，第二个参数是TccContext tccContext  
 3.2 分布式事务使用tcc
     @Resource
     AccountFacade accountFacade;
@@ -102,3 +102,29 @@ commit/rollback 方法必须是2个参数，第一个参数是xid，第二个参
 >          String xid = XidGenerator.getNewXid("OD");  
 >          orderService.placeOrder(xid, "1", "1", 1.00);  
 >      }  
+＃测试tcc框架
+tcc-demo里面有各种测试用例。方便了解tcc框架执行结果。测试用例的时候，可以通过tcc_tx，tcc_tx_child 查看事务的状态。
+tcc事务状态
+public enum  XaState {
+    BEGIN(0,"BEGIN"),
+    /**
+     * confirm success /rollback success = FINISH
+     */
+    FINISH(1,"FINISH"),
+
+    /**
+     *
+     */
+    TRY_SUCCESS(2,"TRY_SUCCESS"),
+   
+    TRY_FAIL(3,"TRY_FAIL"),
+
+    /**
+     * need redo by job
+     */
+    CONFIRM_FAIL(4,"CONFIRM_FAIL"),
+    /**
+     * need redo by job
+     */
+    ROLLBACK_FAIL(5,"ROLLBACK_FAIL");
+}
