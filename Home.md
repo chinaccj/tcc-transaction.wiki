@@ -81,3 +81,24 @@ spring 需要定义tcc的bean
  
 使用规范：try方法，第一个参数需要xid，如果需要将try的参数传递到TccContext，通过@Attachment实现（扩展功能）。  
 commit/rollback 方法必须是2个参数，第一个参数是xid，第二个参数是TccContext tccContext
+3.2 分布式事务使用tcc
+    @Resource
+    AccountFacade accountFacade;
+
+    @Resource
+    ItemFacade itemFacade;
+
+    @Override
+    @TccTransactional(xidIndex = 0)
+    @Transactional()
+    public void placeOrder(String xid,String accountId,String productId,Double price) {
+        accountFacade.pay(xid, accountId, price);
+        itemFacade.sell(xid, productId, 1);
+    }
+使用规范：1.xid（分布式事务id）由用户生成，传递给方法体。2.需要在方法体上加上  @TccTransactional(xidIndex = 0) ，其中xidIndex = 0表示，xid为方法体的第n个参数。
+    @Test
+    public void testPlaceOrder(){
+        String xid = XidGenerator.getNewXid("OD");
+
+        orderService.placeOrder(xid, "1", "1", 1.00);
+    }
