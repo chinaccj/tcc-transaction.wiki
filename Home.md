@@ -24,7 +24,7 @@ Update set account = account -x .  这里有问题风险：先充值成功，后
 > **demo-itemcenter** 商品中心。服务启动：demo-itemcenter/demo-itemcenter.deploy com.touna.tcc.demo.itemcenter.deploy.Bootstrap  
 > **demo-pay** 支付中心。服务启动:demo-pay/demo-pay.deploy  com.touna.tcc.demo.pay.deploy.Bootstrap 
 > **demo-trading** 交易中心.  
-> **db/tcc.sql** tcc框架初始化sql. 
+> **db/tcc.sql** tcc框架初始化sql。  
 > **db/demo.sql** tcc框架demo初始化sql。
 
   
@@ -35,5 +35,7 @@ Update set account = account -x .  这里有问题风险：先充值成功，后
     运行测试用例之前，1 需要初始化数据库（tcc-demo/db/tcc.sql tcc框架自带表，tcc-demo/db/demo.sql tcc运行demo程序需要的表），2 启动demo-pay服务，demo-itemcenter服务。
 
 ### tcc-core 
-> tcc框架核心包
-
+> tcc框架核心包。核心包定义了抽象的接口，抽象类，方便业务定制和扩展。
+TccTransactionInterceptor tcc分布式事务拦截器
+AbstractTransactionManager 事务管理器抽象类。
+log包 事务序列化
