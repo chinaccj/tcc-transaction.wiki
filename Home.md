@@ -21,9 +21,9 @@ Update set account = account -x .  这里有问题风险：先充值成功，后
 # 项目模块介绍
 ### tcc-demo 
 通过一个简单的模拟淘宝下单使用tcc例子。<br/>
-    **demo-itemcenter** 商品中心。服务启动：demo-itemcenter/demo-itemcenter.deploy com.touna.tcc.demo.itemcenter.deploy.Bootstrap 
-    demo-pay 支付中心。服务启动:demo-pay/demo-pay.deploy  com.touna.tcc.demo.pay.deploy.Bootstrap  
-    demo-trading 交易中心。  
+    **demo-itemcenter** 商品中心。服务启动：demo-itemcenter/demo-itemcenter.deploy com.touna.tcc.demo.itemcenter.deploy.Bootstrap  
+    **demo-pay** 支付中心。服务启动:demo-pay/demo-pay.deploy  com.touna.tcc.demo.pay.deploy.Bootstrap 
+    demo-trading 交易中心. 
   
     测试用例：src/test/com/touna/tcc/demo/trading/service  
     OrderServiceTest (模拟下单，商品库存减1，账号余额减1)  
