@@ -103,8 +103,8 @@ commit/rollback 方法必须是2个参数，第一个参数是xid，第二个参
 >          orderService.placeOrder(xid, "1", "1", 1.00);  
 >      }  
 ＃测试tcc框架
-tcc-demo里面有各种测试用例。方便了解tcc框架执行结果。测试用例的时候，可以通过tcc_tx，tcc_tx_child 查看事务的状态。
-tcc事务状态
+tcc-demo里面有各种测试用例。方便了解tcc框架执行结果。测试用例的时候，可以通过tcc_tx，tcc_tx_child 查看事务的状态。  
+tcc事务状态  
 public enum  XaState {
     BEGIN(0,"BEGIN"),
     /**
