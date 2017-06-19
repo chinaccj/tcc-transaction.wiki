@@ -69,7 +69,7 @@ spring 需要定义tcc的bean
         <property name="txChildLogService" ref="txChildLogService"></property>
     </bean>
     <import resource="classpath:config/tcc-core-service.xml"/>
-3 dubbo consumer配置。业务节点的资源文件配置  resources/META-INF/dubbo/com.alibaba.dubbo.rpc.Filter 配置TccTransactionTracer=com.touna.tcc.dubbo.filter.TccTransactionFilter （参考 tcc-demo/demo-pay)  
+3 dubbo consumer配置。业务节点的资源文件配置  resources/META-INF/dubbo/com.alibaba.dubbo.rpc.Filter 配置（参考 tcc-demo/demo-pay)  
 4. 代码嵌入tcc注解  
 4.1 dubbo facade(api) 定义。
 一个tcc的try方法，需要带一个commit方法和rollback方法。commit和rollback方法名在try方法的@TwoPhaseBusinessAction注解里面定义。
