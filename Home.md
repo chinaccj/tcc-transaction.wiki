@@ -48,9 +48,24 @@ TccTransactionFilter dubbo consumer 过滤器
 # tcc 框架用法  
 1. sql初始化(tcc-demo/db/tcc.sql)  
 2. 项目maven pom需要依赖tcc的jar（可以将github源码下载，部署到私服）
-``
  <dependency>
       <groupId>com.touna</groupId>
       <artifactId>tcc-dubbo</artifactId>
       <version>1.0-SNAPSHOT</version>
-    </dependency> ``
+    </dependency> 
+spring 需要定义tcc的bean
+ <!--tcc 配置-->
+    <bean id="tccTransactionInterceptor" class="com.touna.tcc.core.interceptor.TccTransactionInterceptor" >
+        <property name="txLogService" ref="txLogService"></property>
+        <property name="transactionManagerBeanName" value="tccTransaction"/>
+    </bean>
+
+    <!--bean id tccTransaction 不能更改-->
+    <bean id="tccTransaction" class="com.touna.tcc.dubbo.transaction.DubboTransactionManager">
+        <!--tcc commit/rollback 方法序列化分配空间（字节数）。分配大小依据TccContext的大小。
+        如果TccContext都没用上，设置128足够-->
+        <constructor-arg value="1024"/>
+        <property name="txLogService" ref="txLogService"></property>
+        <property name="txChildLogService" ref="txChildLogService"></property>
+    </bean>
+    <import resource="classpath:config/tcc-core-service.xml"/>
