@@ -35,7 +35,7 @@ Update set account = account -x .  这里有问题风险：先充值成功，后
     运行测试用例之前，1 需要初始化数据库（tcc-demo/db/tcc.sql tcc框架自带表，tcc-demo/db/demo.sql tcc运行demo程序需要的表），2 启动demo-pay服务，demo-itemcenter服务。
 
 ### tcc-core 
-> tcc框架核心包。核心包定义了抽象的接口，抽象类，方便业务定制和扩展。
-TccTransactionInterceptor tcc分布式事务拦截器
-AbstractTransactionManager 事务管理器抽象类。
-log包 事务序列化
+> tcc框架核心包。核心包定义了抽象的接口，抽象类，方便业务定制和扩展。  
+TccTransactionInterceptor tcc分布式事务拦截器  
+AbstractTransactionManager 事务管理器抽象类。  
+log包 事务序列化  
