@@ -69,3 +69,14 @@ spring 需要定义tcc的bean
         <property name="txChildLogService" ref="txChildLogService"></property>
     </bean>
     <import resource="classpath:config/tcc-core-service.xml"/>
+3. 代码嵌入tcc注解  
+3.1 dubbo facade(api) 定义。
+一个tcc的try方法，需要带一个commit方法和rollback方法。commit和rollback方法名在try方法的@TwoPhaseBusinessAction注解里面定义。
+    @TwoPhaseBusinessAction(commitMethod="payCommit",rollbackMethod="payRollback")
+    void pay(String xid,@Attachment(key="accountId") String accountId,Double amount);
+
+    void payCommit(String xid,TccContext tccContext);
+
+    void payRollback(String xid,TccContext tccContext);  
+使用规范：try方法，第一个参数需要xid，如果需要将try的参数传递到TccContext，通过@Attachment实现（扩展功能）。  
+commit/rollback 方法必须是2个参数，第一个参数是xid，第二个参数是TccContext tccContext
