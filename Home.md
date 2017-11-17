@@ -76,12 +76,16 @@ spring 需要定义tcc的bean
     >  @TwoPhaseBusinessAction(commitMethod="payCommit",rollbackMethod="payRollback")
     >  void pay(String xid,@Attachment(key="accountId") String accountId,Double amount);
 
-    >  void payCommit(String xid,TccContext tccContext);
+    >  Boolean payCommit(String xid,TccContext tccContext);
 
-    >  void payRollback(String xid,TccContext tccContext);  
+    >  Boolean payRollback(String xid,TccContext tccContext);  
  
-使用规范：try方法，第一个参数需要xid，如果需要将try的参数传递到TccContext，通过@Attachment实现（扩展功能）。  
-commit/rollback 方法必须是2个参数，第一个参数是xid，第二个参数是TccContext tccContext  
+使用规范：
+1 try方法，第一个参数需要xid，如果需要将try的参数传递到TccContext，通过@Attachment实现（扩展功能）。  
+2 commit/rollback 方法必须是2个参数，第一个参数是xid，第二个参数是TccContext tccContext  
+3 commit/rollback 方法返回值必须是Boolean, 返回true表示执行成功，返回false，表示执行失败。
+4 主程序调用facade（try阶段） 如果发现facade返回业务异常，需要抛exception
+
 4.2 分布式事务使用tcc
     @Resource
     AccountFacade accountFacade;
